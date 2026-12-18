@@ -7,14 +7,15 @@ from PIL import Image
 OUT = sys.argv[1] if len(sys.argv) > 1 else "app/src/main/assets/photos"
 WANT = 30
 UA = {"User-Agent": "RiyadhHomeTvLauncher/1.0 (github.com/GeelyCar/tv-launcher; build script)"}
-CATS = [  # (category, how many to take at most)
-    ("Category:Featured pictures of deserts", 10), ("Category:Featured pictures of sand dunes", 4),
-    ("Category:Featured pictures of mountains", 5), ("Category:Featured pictures of lakes", 4),
-    ("Category:Featured pictures of beaches", 3), ("Category:Featured pictures of waterfalls", 3),
-    ("Category:Featured pictures of forests", 3), ("Category:Featured pictures of landscapes", 12),
+FP = " incategory:Featured_pictures_on_Wikimedia_Commons"
+CATS = [  # (search words or category, how many to take at most) -- deserts first
+    ("search:sand dunes desert" + FP, 6), ("search:desert landscape rocks" + FP, 4), ("search:Saudi Arabia desert" + FP, 2),
+    ("Category:Featured pictures of mountains", 4), ("Category:Featured pictures of lakes", 3),
+    ("Category:Featured pictures of beaches", 2), ("Category:Featured pictures of waterfalls", 3),
+    ("Category:Featured pictures of forests", 2), ("Category:Featured pictures of landscapes", 10),
 ]
 OK_LIC = re.compile(r"^(CC0|Public domain|PD|CC BY(-SA)? [0-9.]+|CC BY(-SA)?)", re.I)
-SKIP = re.compile(r"\b(woman|man|men|women|people|girl|boy|portrait|person|nude|crowd|wedding|soldier|tourist)s?\b", re.I)
+SKIP = re.compile(r"(\b(woman|man|men|women|people|girl|boy|portrait|person|nude|crowd|wedding|soldier|tourist|fishermen|fisherman|church|chapel|cathedral|kirche|kapelle|crkva|iglesia|abbey|monastery|temple|mosque|castle|train|railway|tram|ensis|shell|insect|bird|animal|flower|street|city|town|harbour|harbor|market)s?\b)|kirche|kapelle|kloster|\bBDe\b|Eilean Donan", re.I)
 
 def api(params):
     params.update({"format": "json", "formatversion": "2"})
@@ -32,6 +33,9 @@ def strip(html):
     return re.sub(r"\s+", " ", t).strip()
 
 def members(cat):
+    if cat.startswith("search:"):
+        d = api({"action": "query", "list": "search", "srsearch": cat[7:], "srnamespace": "6", "srlimit": "100"})
+        return sorted(m["title"] for m in d.get("query", {}).get("search", []))
     d = api({"action": "query", "list": "categorymembers", "cmtitle": cat, "cmtype": "file", "cmlimit": "200"})
     return sorted(m["title"] for m in d.get("query", {}).get("categorymembers", []))
 
