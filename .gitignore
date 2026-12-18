@@ -1,0 +1,7 @@
+app/build/
+.gradle/
+build/
+local.properties
+*.apk
+app/src/main/assets/photos/*.jpg
+app/src/main/assets/photos/credits.json
