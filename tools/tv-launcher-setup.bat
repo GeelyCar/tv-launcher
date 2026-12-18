@@ -27,7 +27,7 @@ echo --- permissions --- >> %OUT%
 echo --- screensaver: Riyadh Home slideshow after 5 minutes --- >> %OUT%
 "%ADB%" -s %TV% shell "settings put secure screensaver_enabled 1; settings put secure screensaver_activate_on_sleep 1; settings put secure screensaver_components %PKG%/%PKG%.NatureDream; settings put system screen_off_timeout 300000; echo screensaver done" >> %OUT% 2>&1
 echo --- home screen --- >> %OUT%
-"%ADB%" -s %TV% shell "pm disable-user --user 0 com.google.android.apps.tv.launcherx; cmd package set-home-activity %PKG%/.HomeActivity; am start -a android.intent.action.MAIN -c android.intent.category.HOME" >> %OUT% 2>&1
+"%ADB%" -s %TV% shell "pm disable-user --user 0 com.google.android.apps.tv.launcherx; pm disable-user --user 0 com.google.android.tungsten.setupwraith; cmd package set-home-activity %PKG%/.HomeActivity; am start -a android.intent.action.MAIN -c android.intent.category.HOME" >> %OUT% 2>&1
 echo --- check --- >> %OUT%
 "%ADB%" -s %TV% shell "cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME | tail -1; settings get secure screensaver_components; settings get system screen_off_timeout" >> %OUT% 2>&1
 echo SETUP FINISHED >> %OUT%

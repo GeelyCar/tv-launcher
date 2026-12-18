@@ -50,8 +50,11 @@ final class Status {
             InputDevice d = InputDevice.getDevice(id);
             if (d == null || d.isVirtual()) continue;
             int s = d.getSources();
-            if ((s & InputDevice.SOURCE_GAMEPAD) != InputDevice.SOURCE_GAMEPAD && (s & InputDevice.SOURCE_JOYSTICK) != InputDevice.SOURCE_JOYSTICK) continue;
+            // a real controller has analogue sticks (joystick source); TV remotes only have a d-pad
+            if ((s & InputDevice.SOURCE_JOYSTICK) != InputDevice.SOURCE_JOYSTICK) continue;
             String name = d.getName() == null ? "Controller" : d.getName();
+            String low = name.toLowerCase();
+            if (low.contains("remote") || low.contains("rc") && low.length() < 12 || low.contains("keyboard")) continue;
             String shortName = name.toLowerCase().contains("wireless controller") || name.toLowerCase().contains("dualshock") ? "PS4" : "Controller";
             if (Build.VERSION.SDK_INT >= 31) {
                 try {

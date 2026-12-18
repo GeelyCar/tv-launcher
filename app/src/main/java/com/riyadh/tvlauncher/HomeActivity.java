@@ -196,8 +196,10 @@ public class HomeActivity extends Activity {
         for (int k = 0; k < 5; k++) {
             LinearLayout cell = new LinearLayout(this); cell.setOrientation(LinearLayout.VERTICAL); cell.setGravity(Gravity.CENTER);
             cell.setPadding(0, dp(6), 0, dp(6));
-            cell.addView(Ui.text(this, "", 12, Color.WHITE, Ui.BOLD));
-            cell.addView(Ui.text(this, "", 12, Color.WHITE, null));
+            TextView cn = Ui.text(this, "", 12, Color.WHITE, Ui.BOLD), ct = Ui.text(this, "", 12, Color.WHITE, null);
+            cn.setGravity(Gravity.CENTER); ct.setGravity(Gravity.CENTER);
+            cell.addView(cn, new LinearLayout.LayoutParams(-1, -2));
+            cell.addView(ct, new LinearLayout.LayoutParams(-1, -2));
             LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, -2, 1f); cp.setMargins(dp(2), 0, dp(2), 0);
             prayerGrid.addView(cell, cp);
         }
