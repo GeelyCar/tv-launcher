@@ -67,6 +67,7 @@ final class L {
         p("needs_perm", "Needs permission (run the setup script)", "يحتاج إذن (شغّل ملف الإعداد)");
         p("cant_open", "This app can't be opened", "لا يمكن فتح هذا التطبيق");
         p("silent", "silent", "بدون صوت");
+        p("connect_ctrl", "Connect controller", "توصيل يد التحكم");
     }
 
     static final String[] PRAYERS_EN = {"Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"};

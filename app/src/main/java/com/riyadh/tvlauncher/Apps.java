@@ -72,6 +72,18 @@ final class Apps {
         try { c.startActivity(i); } catch (Exception e) { Toast.makeText(c, "Can't uninstall from here", Toast.LENGTH_SHORT).show(); }
     }
 
+    /** Opens the TV's "pair a remote or accessory" screen (Bluetooth controllers). */
+    static void pairController(Context c) {
+        Intent[] tries = {
+            new Intent().setClassName("com.android.tv.settings", "com.android.tv.settings.accessories.AddAccessoryActivity"),
+            new Intent("android.settings.BLUETOOTH_PAIRING_SETTINGS"),
+            new Intent(Settings.ACTION_BLUETOOTH_SETTINGS),
+            new Intent(Settings.ACTION_SETTINGS)};
+        for (Intent i : tries) {
+            try { c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return; } catch (Exception ignored) { }
+        }
+    }
+
     static void androidSettings(Context c) {
         try { c.startActivity(new Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
         catch (Exception e) { Toast.makeText(c, "Settings not available", Toast.LENGTH_SHORT).show(); }

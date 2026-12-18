@@ -26,6 +26,7 @@
         android:banner="@drawable/banner"
         android:icon="@mipmap/ic_launcher"
         android:label="Riyadh Home"
+        android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
         <activity

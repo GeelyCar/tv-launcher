@@ -119,9 +119,12 @@ public class HomeActivity extends Activity {
         net.setPaddingRelative(dp(6), 0, 0, 0);
         bar.addView(net);
         bar.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
-        ctrl = Ui.text(this, "", 12, Color.WHITE, null);
+        ctrl = Ui.pill(this, L.t(this, "connect_ctrl"));
+        ctrl.setTextSize(12);
         ctrl.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_gamepad, 0, 0, 0);
-        ctrl.setCompoundDrawablePadding(dp(4));
+        ctrl.setCompoundDrawablePadding(dp(6));
+        ctrl.setPadding(dp(12), dp(6), dp(12), dp(6));
+        ctrl.setOnClickListener(v -> Apps.pairController(this));
         bar.addView(ctrl);
         weather = Ui.text(this, "", 12, Color.WHITE, null);
         weather.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, R.drawable.ic_sun, 0);
@@ -320,7 +323,7 @@ public class HomeActivity extends Activity {
             net.setText(Status.network(this));
             netIcon.setImageResource(Status.isEthernet(this) ? R.drawable.ic_ethernet : R.drawable.ic_wifi);
             String cs = Status.controller();
-            ctrl.setText(cs == null ? "" : cs); ctrl.setVisibility(cs == null ? View.GONE : View.VISIBLE);
+            ctrl.setText(cs == null ? L.t(this, "connect_ctrl") : cs);
             updateBadge();
         }
         if (Prefs.weather(this) && now - lastWeather > 1800000) {
