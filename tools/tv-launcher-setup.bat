@@ -1,12 +1,20 @@
 @echo off
 rem Installs Riyadh Home on the TV box and makes it the home screen.
-rem Put this file in the folder that has platform-tools\adb.exe. Change TV below if the port changed.
+rem Put this file in the folder that has platform-tools\adb.exe. Turn on Wireless debugging on the box first.
 cd /d "%~dp0"
 set "ADB=%~dp0platform-tools\adb.exe"
-set "TV=192.168.100.18:39739"
+set "TV="
+rem Find the box automatically (it must have Wireless debugging ON and be paired with this PC once).
+"%ADB%" start-server >nul 2>&1
+for /l %%n in (1,1,5) do if not defined TV (
+  for /f "tokens=3" %%a in ('""%ADB%" mdns services ^| findstr /c:"adb-tls-connect""') do set "TV=%%a"
+  if not defined TV timeout /t 2 /nobreak >nul
+)
+if not defined TV set "TV=192.168.100.18:5555"
 set "PKG=com.riyadh.tvlauncher"
 set "OUT=result-tv-launcher-setup.txt"
 echo === RIYADH HOME SETUP === > %OUT%
+echo box: %TV% >> %OUT%
 "%ADB%" connect %TV% >> %OUT% 2>&1
 echo --- download --- >> %OUT%
 curl.exe -L -s -o RiyadhHome.apk https://github.com/GeelyCar/tv-launcher/releases/latest/download/RiyadhHome.apk >> %OUT% 2>&1
