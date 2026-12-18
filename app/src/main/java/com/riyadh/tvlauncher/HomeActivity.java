@@ -232,6 +232,15 @@ public class HomeActivity extends Activity {
             if (first == null) first = t;
         }
         if (first != null) first.requestFocus();
+        scrollFavsToStart();
+    }
+
+    /** Shows the first favourites: the left end in English, the right end in Arabic. */
+    private void scrollFavsToStart() {
+        favScroll.post(() -> {
+            if (L.ar(this)) favScroll.fullScroll(View.FOCUS_RIGHT); else favScroll.scrollTo(0, 0);
+            if (favRow.getChildCount() > 0) favRow.getChildAt(0).requestFocus();
+        });
     }
 
     private void favMenu(Apps.App a) {
@@ -323,7 +332,7 @@ public class HomeActivity extends Activity {
             net.setText(Status.network(this));
             netIcon.setImageResource(Status.isEthernet(this) ? R.drawable.ic_ethernet : R.drawable.ic_wifi);
             String cs = Status.controller();
-            ctrl.setText(cs == null ? L.t(this, "connect_ctrl") : cs);
+            ctrl.setText(cs == null ? L.t(this, "connect_ctrl") : L.ar(this) ? cs.replace("Controller", "يد التحكم") : cs);
             updateBadge();
         }
         if (Prefs.weather(this) && now - lastWeather > 1800000) {
@@ -356,8 +365,7 @@ public class HomeActivity extends Activity {
 
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
-        favScroll.smoothScrollTo(0, 0);
-        if (favRow.getChildCount() > 0) favRow.getChildAt(0).requestFocus();
+        scrollFavsToStart();
     }
 
     @Override public void onBackPressed() { /* home stays home */ }
