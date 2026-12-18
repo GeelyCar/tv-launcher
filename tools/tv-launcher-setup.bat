@@ -21,7 +21,7 @@ curl.exe -L -s -o RiyadhHome.apk https://github.com/GeelyCar/tv-launcher/release
 echo --- backup current settings on the box --- >> %OUT%
 "%ADB%" -s %TV% shell "[ -f /data/local/tmp/launcher-backup.txt ] || { echo ss=$(settings get secure screensaver_components); echo sot=$(settings get system screen_off_timeout); echo en=$(settings get secure screensaver_enabled); echo aos=$(settings get secure screensaver_activate_on_sleep); } > /data/local/tmp/launcher-backup.txt; cat /data/local/tmp/launcher-backup.txt" >> %OUT% 2>&1
 echo --- install --- >> %OUT%
-"%ADB%" -s %TV% install -r RiyadhHome.apk >> %OUT% 2>&1
+"%ADB%" -s %TV% install -r RiyadhHome.apk >> %OUT% 2>&1 || ("%ADB%" -s %TV% uninstall %PKG% >> %OUT% 2>&1 & "%ADB%" -s %TV% install RiyadhHome.apk >> %OUT% 2>&1)
 echo --- permissions --- >> %OUT%
 "%ADB%" -s %TV% shell "appops set %PKG% SYSTEM_ALERT_WINDOW allow; appops set %PKG% SCHEDULE_EXACT_ALARM allow; appops set %PKG% WRITE_SETTINGS allow; pm grant %PKG% android.permission.ACCESS_FINE_LOCATION; cmd notification allow_listener %PKG%/%PKG%.NotifListener; echo permissions done" >> %OUT% 2>&1
 echo --- screensaver: Riyadh Home slideshow after 5 minutes --- >> %OUT%
