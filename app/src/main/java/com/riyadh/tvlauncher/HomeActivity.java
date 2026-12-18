@@ -179,7 +179,7 @@ public class HomeActivity extends Activity {
     private View prayerCard() {
         card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        card.setLayoutDirection(L.dir(this));
         card.setBackground(Ui.round(Ui.GLASS, dp(18), 1, 0x2EFFFFFF));
         card.setPadding(dp(16), dp(14), dp(16), dp(12));
         LinearLayout top = new LinearLayout(this); top.setGravity(Gravity.CENTER_VERTICAL);
